@@ -1,0 +1,87 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { projects } from "../../data/projects";
+import type { Project } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.title} | Projects`} description={project.description}>
+  <div class="wrap">
+    <a class="back" href="/projects">Back to projects</a>
+
+    <div class="project-head">
+      <h1>{project.title}</h1>
+      <p class="lead">{project.description}</p>
+      <ul class="tags">
+        {project.tags.map((t) => <li>{t}</li>)}
+      </ul>
+      <div class="actions">
+        {project.liveUrl && <a class="btn primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Open live site</a>}
+        {project.repoUrl && <a class="btn" href={project.repoUrl} target="_blank" rel="noopener noreferrer">View code on GitHub</a>}
+      </div>
+    </div>
+
+    {project.image && (
+      <div class="shot-full">
+        <img src={project.image} alt={`${project.title} screenshot`} />
+      </div>
+    )}
+
+    {project.overview && (
+      <section class="section prose">
+        <h2>Overview</h2>
+        <p>{project.overview}</p>
+      </section>
+    )}
+
+    {project.tryIt && project.tryIt.length > 0 && (
+      <section class="section callout">
+        <h2>Try it</h2>
+        <ul class="checklist">
+          {project.tryIt.map((tip) => <li>{tip}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {project.features && project.features.length > 0 && (
+      <section class="section">
+        <h2>Features</h2>
+        <ul class="checklist">
+          {project.features.map((f) => <li>{f}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {project.gallery && project.gallery.length > 0 && (
+      <section class="section">
+        <h2>Themes and languages</h2>
+        <div class="gallery">
+          {project.gallery.map((g) => (
+            <figure>
+              <img src={g.src} alt={`${project.title}: ${g.caption}`} loading="lazy" />
+              <figcaption>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {project.challenges && (
+      <section class="section prose">
+        <h2>Challenges and learnings</h2>
+        <p>{project.challenges}</p>
+      </section>
+    )}
+  </div>
+</Layout>

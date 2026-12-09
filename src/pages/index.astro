@@ -1,16 +1,43 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+import { site } from "../data/site";
+
+const lead = projects.find((p) => p.featured) ?? projects[0];
+const others = projects.filter((p) => p !== lead);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <div class="hero">
+    <div class="wrap">
+      <h1>{site.name}</h1>
+      <p class="lead">{site.tagline}</p>
+
+      {lead && (
+        <div class="lead-project">
+          {lead.image && (
+            <a class="shot" href={`/projects/${lead.slug}`} aria-label={`${lead.title} details`}>
+              <img src={lead.image} alt={`${lead.title} screenshot`} />
+            </a>
+          )}
+          <h2><a href={`/projects/${lead.slug}`}>{lead.title}</a></h2>
+          <p class="summary">{lead.description}</p>
+          <div class="actions">
+            {lead.liveUrl && <a class="btn primary" href={lead.liveUrl} target="_blank" rel="noopener noreferrer">Open live site</a>}
+            <a class="btn" href={`/projects/${lead.slug}`}>Read the details</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+
+  {others.length > 0 && (
+    <div class="wrap section">
+      <h2>More projects</h2>
+      <div class="grid">
+        {others.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  )}
+</Layout>

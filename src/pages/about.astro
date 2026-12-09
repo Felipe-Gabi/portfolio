@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../data/site";
+---
+
+<Layout title="About">
+  <div class="wrap section prose">
+    <h1>About</h1>
+    <p style="margin-top: 1.5rem;">
+      I'm Felipe Araujo, and I build web-focused projects, mainly with TypeScript and TSX.
+    </p>
+    <p>
+      I work with AI as part of my process, and I use it to turn ideas into working projects.
+    </p>
+    <div class="actions">
+      <a class="btn" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</Layout>

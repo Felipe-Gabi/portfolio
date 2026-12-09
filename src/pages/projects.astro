@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+---
+
+<Layout title="Projects">
+  <div class="wrap section">
+    <h1>Projects</h1>
+    <div class="grid" style="margin-top: 2rem;">
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </div>
+</Layout>

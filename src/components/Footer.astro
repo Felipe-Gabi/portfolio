@@ -1,0 +1,15 @@
+---
+import { site } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© {year} {site.name}</p>
+    <p>
+      <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      &nbsp;&nbsp;
+      <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </p>
+  </div>
+</footer>
